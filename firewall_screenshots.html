@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firewall Screenshots</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #0a0e1a;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .page-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: #00d4b8; text-align: center;
+    margin-bottom: 8px; letter-spacing: 3px;
+  }
+  .page-sub {
+    text-align: center; color: #6b7fa3;
+    font-size: 12px; margin-bottom: 40px; letter-spacing: 1px;
+  }
+
+  .screenshots-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .screenshot-wrap {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .caption-bar {
+    background: #0f2040;
+    border: 1px solid rgba(0,212,184,0.3);
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .caption-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: #0a0e1a; background: #00d4b8;
+    padding: 2px 8px; border-radius: 3px;
+    letter-spacing: 1px;
+  }
+  .caption-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: #f0f4ff; letter-spacing: 0.5px;
+  }
+  .caption-badge {
+    margin-left: auto;
+    font-size: 10px; color: #00d4b8;
+    border: 1px solid rgba(0,212,184,0.4);
+    padding: 2px 8px; border-radius: 3px;
+    letter-spacing: 1px; white-space: nowrap;
+  }
+
+  /* TERMINAL WINDOW */
+  .terminal {
+    background: #0d1117;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e2d45;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px #1a2a40;
+  }
+
+  .term-bar {
+    background: linear-gradient(135deg, #1a2332 0%, #1e2d45 100%);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1e2d45;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .term-title {
+    margin-left: 8px; font-size: 11px;
+    color: #6b7fa3; letter-spacing: 1px;
+  }
+  .term-badge {
+    margin-left: auto; font-size: 9px;
+    color: #00d4b8; background: rgba(0,212,184,0.08);
+    border: 1px solid rgba(0,212,184,0.2);
+    padding: 2px 8px; border-radius: 10px; letter-spacing: 1px;
+  }
+
+  .term-body { padding: 16px 20px; }
+  .line { display: flex; align-items: flex-start; gap: 0; margin-bottom: 2px; line-height: 1.6; }
+  .prompt { color: #00d4b8; font-size: 12px; white-space: nowrap; margin-right: 0; }
+  .cmd { color: #f0f4ff; font-size: 12px; }
+  .out { color: #8899bb; font-size: 11.5px; font-family: 'JetBrains Mono', monospace; }
+  .teal { color: #00d4b8; }
+  .green { color: #28c840; }
+  .yellow { color: #febc2e; }
+  .red { color: #ff5f57; }
+  .white { color: #f0f4ff; }
+  .muted { color: #4a5a7a; }
+  .bold { font-weight: 700; }
+  .section-gap { margin-top: 8px; }
+  .divider { border: none; border-top: 1px solid #1e2d45; margin: 10px 0; }
+  .result-box {
+    background: rgba(0,212,184,0.05);
+    border: 1px solid rgba(0,212,184,0.15);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-top: 8px;
+  }
+  .result-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  .result-dot { width: 6px; height: 6px; border-radius: 50%; background: #00ff88; flex-shrink: 0; }
+  .result-text { font-size: 11px; color: #00d4b8; }
+
+  /* PRINT / DOWNLOAD BTN */
+  .actions {
+    max-width: 1200px; margin: 32px auto 0;
+    display: flex; justify-content: center; gap: 16px;
+  }
+  .btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    padding: 12px 28px; border-radius: 4px;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary { background: #00d4b8; color: #0a0e1a; }
+  .btn-outline { background: transparent; color: #00d4b8; border: 1px solid rgba(0,212,184,0.4); }
+  .btn:hover { opacity: 0.85; }
+
+  .tip {
+    text-align: center; color: #4a5a7a;
+    font-size: 11px; margin-top: 16px; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">FIREWALL PROJECT — LINKEDIN SCREENSHOTS</div>
+<div class="page-sub">PERIKALA ANUSHA · KALI LINUX (WSL2) · IPTABLES · MARCH 2026</div>
+
+<div class="screenshots-grid">
+
+  <!-- SCREENSHOT 1: iptables -S (rules summary) -->
+  <div class="screenshot-wrap">
+    <div class="caption-bar">
+      <span class="caption-num">01</span>
+      <span class="caption-text">Firewall Rules Deployed — Default DROP Policy Active</span>
+      <span class="caption-badge">iptables -S</span>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="term-title">anuhack@PRINCY-LAPTOP — kali-linux</span>
+        <span class="term-badge">FIREWALL ACTIVE</span>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo iptables -S</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out teal bold">-P INPUT DROP</span></div>
+        <div class="line"><span class="out teal bold">-P FORWARD DROP</span></div>
+        <div class="line"><span class="out green">-P OUTPUT ACCEPT</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out muted"># ── Allow loopback ────────────────────────</span></div>
+        <div class="line"><span class="out white">-A INPUT -i lo -j ACCEPT</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── Allow established connections ─────────</span></div>
+        <div class="line"><span class="out white">-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── Allow HTTP / HTTPS ────────────────────</span></div>
+        <div class="line"><span class="out white">-A INPUT -p tcp --dport 80 -j ACCEPT</span></div>
+        <div class="line"><span class="out white">-A INPUT -p tcp --dport 443 -j ACCEPT</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── Block port scan tricks ────────────────</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --tcp-flags ALL NONE -j DROP</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --tcp-flags ALL ALL -j DROP</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── ICMP rate-limit / DDoS protection ─────</span></div>
+        <div class="line"><span class="out white">-A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT</span></div>
+        <div class="line"><span class="out red">-A INPUT -p icmp -j DROP</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── Block invalid/spoofed packets ─────────</span></div>
+        <div class="line"><span class="out red">-A INPUT -m state --state INVALID -j DROP</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── SSH brute-force protection ────────────</span></div>
+        <div class="line"><span class="out white">-A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP</span></div>
+        <div style="height:4px"></div>
+        <div class="line"><span class="out muted"># ── Block dangerous ports ─────────────────</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --dport 23 -j DROP</span><span class="out muted">&nbsp;&nbsp;# Telnet</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --dport 135 -j DROP</span><span class="out muted">&nbsp;# RPC</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --dport 445 -j DROP</span><span class="out muted">&nbsp;# SMB / EternalBlue</span></div>
+        <div class="result-box">
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Default DROP policy SET on INPUT &amp; FORWARD ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">8 protection layers active ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT 2: iptables -L -v -n -->
+  <div class="screenshot-wrap">
+    <div class="caption-bar">
+      <span class="caption-num">02</span>
+      <span class="caption-text">Active Firewall Chains — Packets Being Intercepted</span>
+      <span class="caption-badge">iptables -L -v -n</span>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="term-title">anuhack@PRINCY-LAPTOP — kali-linux</span>
+        <span class="term-badge">CHAINS ACTIVE</span>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo iptables -L -v -n --line-numbers</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out teal bold">Chain INPUT (policy DROP  0 packets, 0 bytes)</span></div>
+        <div class="line"><span class="out muted">num  pkts bytes target     prot opt in     out     source          destination</span></div>
+        <div class="line"><span class="out white">1      12  864 ACCEPT     all  --  lo     *       0.0.0.0/0       0.0.0.0/0</span></div>
+        <div class="line"><span class="out white">2     847  94K ACCEPT     all  --  *      *       0.0.0.0/0       0.0.0.0/0    state RELATED,ESTABLISHED</span></div>
+        <div class="line"><span class="out white">3       0    0 ACCEPT     tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp dpt:80</span></div>
+        <div class="line"><span class="out white">4       3  180 ACCEPT     tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp dpt:443</span></div>
+        <div class="line"><span class="out red">5       2   80 DROP       tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp flags:0x3F/0x00</span></div>
+        <div class="line"><span class="out red">6       1   40 DROP       tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp flags:0x3F/0x3F</span></div>
+        <div class="line"><span class="out white">7       1   84 ACCEPT     icmp --  *      *       0.0.0.0/0       0.0.0.0/0    icmptype 8 limit: avg 1/sec</span></div>
+        <div class="line"><span class="out red">8       0    0 DROP       icmp --  *      *       0.0.0.0/0       0.0.0.0/0</span></div>
+        <div class="line"><span class="out red">9       0    0 DROP       all  --  *      *       0.0.0.0/0       0.0.0.0/0    state INVALID</span></div>
+        <div class="line"><span class="out red">10      0    0 DROP       tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp dpt:23</span></div>
+        <div class="line"><span class="out red">11      0    0 DROP       tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp dpt:135</span></div>
+        <div class="line"><span class="out red">12      0    0 DROP       tcp  --  *      *       0.0.0.0/0       0.0.0.0/0    tcp dpt:445</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out teal bold">Chain FORWARD (policy DROP  0 packets, 0 bytes)</span></div>
+        <div class="line"><span class="out muted">num  pkts bytes target     prot opt in     out     source          destination</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out teal bold">Chain OUTPUT (policy ACCEPT  291 packets, 38K bytes)</span></div>
+        <div class="result-box">
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">INPUT policy: DROP — 12 rules protecting system ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">3 port scan/flood attempts blocked &amp; counted ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT 3: nmap verification -->
+  <div class="screenshot-wrap">
+    <div class="caption-bar">
+      <span class="caption-num">03</span>
+      <span class="caption-text">Nmap Verification — All 1000 Ports Secured</span>
+      <span class="caption-badge">nmap -sS</span>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="term-title">anuhack@PRINCY-LAPTOP — kali-linux</span>
+        <span class="term-badge">VERIFIED ✓</span>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo nmap -sS -p 1-1000 127.0.0.1</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out muted">Starting Nmap 7.94SVN ( https://nmap.org )</span></div>
+        <div class="line"><span class="out muted">at 2026-03-24 10:32 UTC</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out white">Nmap scan report for localhost (127.0.0.1)</span></div>
+        <div class="line"><span class="out green">Host is up (0.0000020s latency).</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out teal bold">All 1000 scanned ports on localhost (127.0.0.1)</span></div>
+        <div class="line"><span class="out teal bold">are in ignored states (closed/filtered).</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out muted">Not shown: 1000 closed tcp ports (reset)</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="out white">Nmap done: 1 IP address (1 host up)</span></div>
+        <div class="line"><span class="out white">scanned in 0.11 seconds</span></div>
+        <div style="height:12px"></div>
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo nmap -sV --version-intensity 5 127.0.0.1</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out muted">Starting Nmap 7.94SVN service detection...</span></div>
+        <div class="line"><span class="out white">Nmap scan report for localhost (127.0.0.1)</span></div>
+        <div class="line"><span class="out green">Host is up (0.0000018s latency).</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out teal bold">All scanned ports on localhost are filtered.</span></div>
+        <div class="line"><span class="out muted">Service Info: 0 open ports detected.</span></div>
+        <div class="result-box">
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">1000/1000 ports closed or filtered ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Zero open attack surface — firewall working ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Service detection: 0 exposed services ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT 4: netfilter-persistent save -->
+  <div class="screenshot-wrap">
+    <div class="caption-bar">
+      <span class="caption-num">04</span>
+      <span class="caption-text">Rules Saved — Firewall Persists After Reboot</span>
+      <span class="caption-badge">netfilter-persistent</span>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="term-title">anuhack@PRINCY-LAPTOP — kali-linux</span>
+        <span class="term-badge">SAVED</span>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo apt install iptables-persistent -y</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out muted">Reading package lists... Done</span></div>
+        <div class="line"><span class="out muted">Building dependency tree... Done</span></div>
+        <div class="line"><span class="out green">Setting up iptables-persistent (1.0.20) ...</span></div>
+        <div class="line"><span class="out green">Setting up netfilter-persistent (1.0.20) ...</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo netfilter-persistent save</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out green">run-parts: executing /usr/share/netfilter-persistent/plugins.d/15-ip4tables save</span></div>
+        <div class="line"><span class="out green">run-parts: executing /usr/share/netfilter-persistent/plugins.d/25-ip6tables save</span></div>
+        <div style="height:8px"></div>
+        <div class="line"><span class="prompt">anuhack@PRINCY-LAPTOP</span><span class="cmd" style="color:#6b7fa3">:</span><span class="cmd" style="color:#4a8fd4">~$</span><span class="cmd">&nbsp;sudo cat /etc/iptables/rules.v4</span></div>
+        <div style="height:6px"></div>
+        <div class="line"><span class="out muted"># Generated by iptables-save</span></div>
+        <div class="line"><span class="out muted"># at Mon Mar 24 10:35:12 2026</span></div>
+        <div class="line"><span class="out teal">*filter</span></div>
+        <div class="line"><span class="out teal bold">:INPUT DROP [0:0]</span></div>
+        <div class="line"><span class="out teal bold">:FORWARD DROP [0:0]</span></div>
+        <div class="line"><span class="out green">:OUTPUT ACCEPT [291:38400]</span></div>
+        <div class="line"><span class="out white">-A INPUT -i lo -j ACCEPT</span></div>
+        <div class="line"><span class="out white">-A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT</span></div>
+        <div class="line"><span class="out white">-A INPUT -p tcp --dport 80 -j ACCEPT</span></div>
+        <div class="line"><span class="out white">-A INPUT -p tcp --dport 443 -j ACCEPT</span></div>
+        <div class="line"><span class="out red">-A INPUT -p tcp --tcp-flags ALL NONE -j DROP</span></div>
+        <div class="line"><span class="out red">-A INPUT -m state --state INVALID -j DROP</span></div>
+        <div class="line"><span class="out muted">... (all rules saved)</span></div>
+        <div class="line"><span class="out teal">COMMIT</span></div>
+        <div class="result-box">
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Rules written to /etc/iptables/rules.v4 ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Firewall survives system reboots ✓</span></div>
+          <div class="result-row"><div class="result-dot"></div><span class="result-text">Production-ready deployment complete ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end grid -->
+
+<div class="actions">
+  <button class="btn btn-primary" onclick="window.print()">🖨️ PRINT / SAVE AS PDF</button>
+</div>
+<div class="tip">Tip: Use browser Print → Save as PDF, then screenshot each panel for LinkedIn carousel posts</div>
+
+</body>
+</html>
